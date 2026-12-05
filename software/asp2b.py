@@ -1,5 +1,11 @@
-import pandas as pd
 import time
+
+import pandas as pd
+
+if __package__:
+    from .workbook_output import workbook_path
+else:
+    from workbook_output import workbook_path
 
 
 def asp2b():
@@ -10,8 +16,15 @@ def asp2b():
 
     last_month_input = input("Do you want to add *LAST MONTH* file (Y/N): ")
 
+    last_month_path = None
     if last_month_input.lower() == "y":
         last_month_path = input("Enter *LAST MONTH* File Path: ")
+
+    reconcile_2b(pur_path, b2b_path, last_month_path)
+
+
+def reconcile_2b(pur_path, b2b_path, last_month_path=None, *, output_directory=None):
+    last_month_input = "y" if last_month_path is not None else "n"
 
     # starting time
     start_time = time.time()
@@ -1455,8 +1468,9 @@ def asp2b():
 
     file_name = f"ITC Reco. 2B VS {file_gst_no} {state_name} {current_month_name}.xlsx"
 
+    output_path = workbook_path(file_name, output_directory)
     with pd.ExcelWriter(
-        file_name, mode="w", engine="xlsxwriter", datetime_format="dd-mm-yyyy"
+        output_path, mode="w", engine="xlsxwriter", datetime_format="dd-mm-yyyy"
     ) as writer:
         b2b.to_excel(writer, sheet_name="2B", index=False)
         summary_df.to_excel(writer, sheet_name="SUMMARY", index=False)
@@ -1476,3 +1490,4 @@ def asp2b():
     print()
     print("TASK SUCCESSFULLY DONE IN:", total_time, "Seconds")
     print()
+    return output_path

@@ -1,11 +1,19 @@
 import pandas as pd
 
+if __package__:
+    from .workbook_output import workbook_path
+else:
+    from workbook_output import workbook_path
+
 
 def purchaseConverter():
     # In[22]:
 
     old_purchase_path = input("Enter *OLD PURCHASE* File Path: ")
+    convert_purchase(old_purchase_path)
 
+
+def convert_purchase(old_purchase_path, *, output_directory=None):
     # Loading old purchase file
     old_purchase = pd.read_excel(old_purchase_path)
 
@@ -42,7 +50,9 @@ def purchaseConverter():
 
     file_name = f"{party_name} New Purchase ITC Reco..xlsx"
 
-    with pd.ExcelWriter(file_name, mode="w") as writer:
+    output_path = workbook_path(file_name, output_directory)
+    with pd.ExcelWriter(output_path, mode="w") as writer:
         old_purchase.to_excel(
             writer, sheet_name="Purchase Register", index=False, startrow=3
         )
+    return output_path
