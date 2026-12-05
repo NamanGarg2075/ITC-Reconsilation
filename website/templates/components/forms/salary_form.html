@@ -1,0 +1,37 @@
+<!-- Form Section -->
+<section id="form-section" class="flex-grow bg-gray-100 py-12">
+  <div class="container mx-auto px-4 flex justify-center items-center">
+    <div class="bg-white p-8 shadow-lg rounded-lg max-w-md w-full">
+      <h2 class="text-2xl font-semibold mb-6 text-center">{{ navbar_title }}</h2>
+      <form id="uploadForm" class="space-y-6" action="/salaryProcess" method="POST" enctype="multipart/form-data">
+        <!-- File Uploads -->
+        <div id="fileInputs" class="space-y-4">
+          <div>
+            <label for="attendanceSheet" class="block font-medium mb-1">Attendance Sheet:</label>
+            <input type="file" id="attendanceSheet" name="attendanceSheet"
+              class="block w-full border border-gray-300 rounded-md p-2" required>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div>
+          <button type="submit"
+            class="w-full bg-{{ color }}-500 text-white font-semibold py-2 px-4 rounded-md hover:bg-{{ color }}-600">
+            Submit
+          </button>
+        </div>
+      </form>
+
+<!-- Logout Link -->
+<div class="mt-4 text-center">
+  <form action="/logout" method="GET">
+    <div class="mt-4 text-center">
+      <a href="/logout" class="text-{{ color }}-500 hover:underline">
+          Logout
+      </a>
+  </div>
+  </form>
+</div>
+    </div>
+  </div>
+</section>

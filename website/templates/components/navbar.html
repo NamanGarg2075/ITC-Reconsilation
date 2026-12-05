@@ -1,0 +1,38 @@
+<!-- Header -->
+<header class="bg-{{ color }}-500 text-white py-4 shadow-lg">
+    <div class="container mx-auto flex justify-between items-center px-4">
+        <!-- Logo -->
+        <h1 class="text-2xl font-bold">{{ navbar_title }}</h1>
+
+        <!-- Hamburger Button (Mobile Only) -->
+        <button id="menuButton" class="md:hidden text-white focus:outline-none focus:ring-2 focus:ring-white" onclick="toggleMenu()">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+            </svg>
+        </button>
+
+        <!-- Navigation Links -->
+        <nav id="menu" class="hidden md:flex space-x-6">
+            <a href="/" class="hover:underline">Home</a>
+            <a href="/2av2b" class="hover:underline">2A vs 2B</a>
+            <a href="/salary" class="hover:underline">Salary</a>
+            <a href="#form-section" class="hover:underline">Upload</a>
+        </nav>
+    </div>
+
+    <!-- Mobile Menu (Hidden by default) -->
+    <div id="mobileMenu" class="hidden bg-{{ color }}-700 text-white md:hidden">
+        <a href="/" class="block px-4 py-2 hover:bg-{{ color }}-600">Home</a>
+        <a href="/2av2b" class="block px-4 py-2 hover:bg-{{ color }}-600">2A vs 2B</a>
+        <a href="/salary" class="block px-4 py-2 hover:bg-{{ color }}-600">Salary</a>
+        <a href="#form-section" class="block px-4 py-2 hover:bg-{{ color }}-600">Upload</a>
+    </div>
+</header>
+
+<!-- menu bar -->
+<script>
+    function toggleMenu() {
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenu.classList.toggle('hidden');
+    }
+</script>

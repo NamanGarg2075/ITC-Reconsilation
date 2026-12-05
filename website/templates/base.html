@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+    <html lang="en" class="scroll-smooth">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Website{% endblock %}</title>
+  <link rel="icon" type="image/x-icon" href="{{url_for('static', filename='images/icon.ico')}}">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+    <!-- Flash Message Alert -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div id="errorAlert" class="fixed top-5 right-5 bg-stone-500 text-white px-6 py-3 rounded-md shadow-lg w-80">
+      <p>{{ messages[0][1] }}</p> <!-- Display the error message -->
+      <button onclick="closeAlert()" class="absolute top-1 right-2 text-white">&times;</button>
+    </div>
+  {% endif %}
+{% endwith %}
+
+
+
+  <!-- Content -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- GitHub Icon -->
+  <a href="https://github.com/NamanGarg2075/ITC-Reconcilation" target="_blank"
+  class="fixed bottom-4 right-4 bg-gray-800 text-white p-4 rounded-lg shadow-lg hover:bg-gray-700 transition" title="Visit GitHub">
+   <i class="fab fa-github text-2xl"></i>
+</a>
+
+  <!-- for alert -->
+  <script>
+    function closeAlert() {
+      document.getElementById('errorAlert').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>

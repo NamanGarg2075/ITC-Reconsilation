@@ -1,93 +1,12 @@
-<!DOCTYPE html>
-<html>
+{% extends 'base.html' %}
 
-<head>
-    <title>ITC RECONCILIATION</title>
-    <link rel="icon" type="image/x-icon" href="{{url_for('static', filename='images/icon.ico')}}">
-    <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
-    <style>
-        body {
-            background-color: #1bb7b12b;
-        }
+{% block title %}ITC Reconciliation{% endblock %}
 
-        .margin_top {
-            margin-top: 100px;
-        }
-
-        .hidden {
-            display: none;
-        }
-    </style>
-</head>
-
-<body>
-    <nav class="navbar " style="background-color: #183144;" data-bs-theme="dark">
-        <div class=" container-fluid">
-            <a class="navbar-brand" href="#">
-                <img src="{{url_for('static', filename='images/logo.jpg')}}" alt="Logo" width="30" height="24"
-                    class="d-inline-block align-text-top">
-                ITC RECONCILIATION
-            </a>
-        </div>
-    </nav>
-
-    <div class="container margin_top">
-        <!-- <h1 class="text-center">ITC Reconciliation</h1> -->
-        <form action="/process" method="post" enctype="multipart/form-data">
-            <div class="row">
-                <div class="col-md-6 offset-md-3">
-                    <div class="mb-3">
-                        <label for="2A">2A</label>
-                        <input type="radio" name="action" value="2A" id="2A">
-                        <label for="2B">2B</label>
-                        <input type="radio" name="action" value="2B" id="2B">
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="purchase" class="form-label">Purchase File</label>
-                        <input type="file" name="purchase" class="form-control" required>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="b2b" class="form-label">2b File</label>
-                        <input type="file" name="b2b" class="form-control" required>
-                    </div>
-
-                    <div class="mb-3">
-                        <div class="form-check" style="padding-left: 6.5em;">
-                            <input type="checkbox" name="lastMonth" id="checkbox" onclick="togglelastMonthFile()"
-                                class="form-check-input">
-                            <label class="form-check-label" for="checkbox">Upload Last Month File</label>
-                        </div>
-                    </div>
-
-                    <div class="mb-3">
-                        <input type="file" name="lastMonthFile" id="file3" class="form-control hidden">
-                    </div>
-
-                    <div class="mb-3">
-                        <input type="submit" value="Process" class="btn btn-primary">
-                    </div>
-                </div>
-            </div>
-        </form>
-    </div>
-
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        function togglelastMonthFile() {
-            var lastMonth = document.getElementById("checkbox");
-            var lastMonthFile = document.getElementById("file3");
-
-            if (lastMonth.checked) {
-                lastMonthFile.classList.remove("hidden");
-            } else {
-                lastMonthFile.classList.add("hidden");
-            }
-        }
-    </script>
-</body>
-
-</html>
+{% block content %}
+<!-- Footer -->
+{% include 'components/navbar.html' %}
+{% include 'components/hero.html' %}
+{% include 'components/forms/itc_reconciliation_form.html' %}
+{% include 'components/features.html' %}
+{% include 'components/footer.html' %}
+{% endblock %}

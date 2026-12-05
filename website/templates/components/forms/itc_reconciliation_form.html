@@ -1,0 +1,102 @@
+ <!-- Form Section -->
+ <section id="form-section" class="flex-grow bg-gray-100 py-12">
+    <div class="container mx-auto px-4 flex justify-center items-center">
+      <div class="bg-white p-8 shadow-lg rounded-lg max-w-md w-full">
+        <h2 class="text-2xl font-semibold mb-6 text-center">{{ navbar_title }}</h2>
+        <form id="uploadForm" class="space-y-6" action="/process" method="POST" enctype="multipart/form-data">
+          <!-- Radio Buttons -->
+          <div>
+            <label class="block font-medium mb-2">Select the ITC File:</label>
+            <div class="flex items-center gap-4">
+              <label class="flex items-center space-x-2 w-1/2">
+                <input type="radio" name="option" id="radio2A" value="2A" class="peer hidden" onclick="handleOptionChange()">
+                <span class="cursor-pointer px-4 py-2 rounded-md bg-gray-200 peer-checked:bg-{{ color }}-500 peer-checked:text-white w-full text-center">
+                  2A
+                </span>
+              </label>
+              <label class="flex items-center space-x-2 w-1/2">
+                <input type="radio" name="option" id="radio2B" value="2B" class="peer hidden" onclick="handleOptionChange()">
+                <span class="cursor-pointer px-4 py-2 rounded-md bg-gray-200 peer-checked:bg-{{ color }}-500 peer-checked:text-white w-full text-center">
+                  2B
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- File Uploads -->
+          <div id="fileInputs" class="hidden space-y-4">
+            <div>
+              <label for="purchaseFile" class="block font-medium mb-1">Purchase Data File:</label>
+              <input type="file" id="purchaseFile" name="purchase" class="block w-full border border-gray-300 rounded-md p-2" required>
+            </div>
+            <div>
+              <label for="optionFile" id="optionFileLabel" class="block font-medium mb-1">Option File:</label>
+              <input type="file" id="optionFile" name="optionFile" class="block w-full border border-gray-300 rounded-md p-2" required>
+            </div>
+          </div>
+
+          <!-- Checkbox for Last Month File -->
+          <div id="lastMonthCheckboxDiv" class="hidden">
+            <label class="flex items-center space-x-2">
+              <input type="checkbox" name="lastMonth" id="lastMonthCheckbox" class="peer hidden" onclick="handleCheckboxChange()">
+              <span class="cursor-pointer px-4 py-2 rounded-md bg-gray-200 peer-checked:bg-{{ color }}-500 peer-checked:text-white">
+              Last Month Comparison File
+              </span>
+            </label>
+          </div>
+
+          <!-- Last Month File Upload -->
+          <div id="lastMonthFile" class="hidden">
+            <label for="lastMonth" class="block font-medium mb-1">Last Month File:</label>
+            <input type="file" id="lastMonth" name="lastMonthFileName" class="block w-full border border-gray-300 rounded-md p-2">
+          </div>
+
+          <!-- Submit Button -->
+          <div>
+            <button type="submit" class="w-full bg-{{ color }}-500 text-white font-semibold py-2 px-4 rounded-md hover:bg-{{ color }}-600">
+              Submit
+            </button>
+          </div>
+        </form>
+        <!-- Go Back Link -->
+        <div class="mt-4 text-center">
+          <a href="{{url_for('static', filename='files/Purchase File Format.xlsx')}}" download="Purchase File Format.xlsx" class="text-{{color}}-500 hover:underline">
+              <span class="text-red-500 hover:underline">IMPORTANT:</span> Download Purchase File Format
+          </a>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function handleOptionChange() {
+      const fileInputs = document.getElementById('fileInputs');
+      const lastMonthCheckboxDiv = document.getElementById('lastMonthCheckboxDiv');
+      const optionFileLabel = document.getElementById('optionFileLabel');
+      const radio2A = document.getElementById('radio2A');
+      const radio2B = document.getElementById('radio2B');
+
+      fileInputs.classList.remove('hidden');
+      lastMonthCheckboxDiv.classList.remove('hidden');
+
+      if (radio2A.checked) {
+        optionFileLabel.textContent = '2A ITC File:';
+      } else if (radio2B.checked) {
+        optionFileLabel.textContent = '2B ITC File:';
+      }
+    }
+
+    function handleCheckboxChange() {
+      const lastMonthFile = document.getElementById('lastMonthFile');
+      const lastMonthCheckbox = document.getElementById('lastMonthCheckbox');
+      const lastMonthInput = document.getElementById('lastMonth');
+
+      if (lastMonthCheckbox.checked) {
+        lastMonthFile.classList.remove('hidden');
+        lastMonthInput.setAttribute('required', 'required');
+      } else {
+        lastMonthFile.classList.add('hidden');
+        lastMonthInput.removeAttribute('required');
+      }
+    }
+  </script>
