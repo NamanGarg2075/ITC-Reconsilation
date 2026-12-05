@@ -32,6 +32,7 @@ FOCUS = "#13867a"
 ERROR = "#a02d3c"
 
 FONT = "Segoe UI" if sys.platform == "win32" else "Helvetica Neue"
+RESOURCE_ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[1]))
 EXCEL_FILES = [("Excel workbooks", "*.xlsx *.xlsm"), ("All files", "*")]
 RECONCILERS = {"2A": reconcile_2a, "2B": reconcile_2b}
 
@@ -165,8 +166,7 @@ class Workspace:
         self.root.minsize(810, 620)
         self.root.configure(bg=PAGE)
         if sys.platform == "win32":
-            icon = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[1])) / "icon.ico"
-            self.root.iconbitmap(default=str(icon))
+            self.root.iconbitmap(default=str(RESOURCE_ROOT / "icon.ico"))
         self.root.protocol("WM_DELETE_WINDOW", self.close)
 
         style_widgets(root)
@@ -198,10 +198,13 @@ class Workspace:
     def build_sidebar(self):
         brand = tk.Frame(self.sidebar, bg=NAVY)
         brand.pack(fill="x", padx=19, pady=(30, 38))
-        mark = tk.Canvas(brand, width=39, height=39, bg=NAVY, highlightthickness=0, takefocus=False)
+        self.brand_logo = tk.PhotoImage(
+            master=self.root, file=str(RESOURCE_ROOT / "website/static/images/logo.jpg"), format="png",
+        )
+        mark = tk.Label(
+            brand, image=self.brand_logo, width=39, height=39, bg=NAVY, borderwidth=0,
+        )
         mark.pack(side="left", padx=(0, 10))
-        mark.create_oval(1, 1, 37, 37, fill="#b5ecdb", outline="")
-        mark.create_line(11, 21, 16, 26, 27, 13, fill=NAVY, width=3, capstyle="round", joinstyle="round")
 
         wordmark = tk.Frame(brand, bg=NAVY)
         wordmark.pack(side="left")
